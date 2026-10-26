@@ -11,6 +11,7 @@ import ballandbeamVideo from "../assets/videos/balance_beam.mp4";
 import ece687Video from "../assets/videos/ece_687_video_1.5x.mp4";
 import pathtraversalvideo from "../assets/videos/path-traversal-turtlebot.mp4";
 import pandaVideo from "../assets/videos/panda_pick_place.mp4";
+import armVideo from "../assets/videos/arm_test.mp4";
 
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import GitHubIcon from "@mui/icons-material/GitHub";
@@ -21,6 +22,30 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
 const projects: Array<ProjectType> = [
+  {
+    description: `A 6-DOF robotic arm built from scratch with servo motors and custom inverse kinematics. Next up: mounting it on a mecanum-wheeled base for mobile manipulation, then exploring learning-based control, with reinforcement learning, imitation learning, and VLA models all on the table.`,
+    title: "VLA Manipulator Arm",
+    usage: [
+      {
+        title: "ROS 2",
+        description: "Middleware connecting kinematics, motor control, and sensor nodes.",
+        icon: "ros",
+      },
+      {
+        title: "Raspberry Pi",
+        description: "Onboard compute for servo control, sensor data, and running models.",
+        icon: "raspberrypi",
+      },
+      {
+        title: "Python",
+        description: "Inverse kinematics, control logic, and learning algorithms.",
+        icon: "python",
+      },
+    ],
+    iframe: true,
+    videos: [armVideo],
+    image: airbnb,
+  },
   {
     description: `Hirvo is an app I have decided to develop. It started of as a simple passion project to broaden my skills, but I soon realized that it had the potential to be something much bigger.
                      Hirvo is an AI-powered job search and recruitment platform that streamlines every step of the hiring journey. Candidates can upload resumes, 

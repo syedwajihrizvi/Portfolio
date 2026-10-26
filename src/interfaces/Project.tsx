@@ -9,7 +9,7 @@ export interface Project {
   title: string;
   usage: Usage[];
   image: string;
-  github: string;
+  github?: string;
   viewProject?: string;
   status?: string;
   iframe?: boolean;

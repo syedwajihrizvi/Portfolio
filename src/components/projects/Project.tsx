@@ -135,11 +135,13 @@ function Project({ information }: Props) {
                   Coming Soon
                 </Button>
               )}
-              <Link href={information.github} color="inherit" target="_blank" rel="noopener noreferrer">
-                <Button className="project__button button--git" startIcon={<GitHubIcon />}>
-                  Source Code
-                </Button>
-              </Link>
+              {information.github && (
+                <Link href={information.github} color="inherit" target="_blank" rel="noopener noreferrer">
+                  <Button className="project__button button--git" startIcon={<GitHubIcon />}>
+                    Source Code
+                  </Button>
+                </Link>
+              )}
               <Button
                 className="project__button button--info"
                 startIcon={viewProjectInfo ? <SummarizeIcon /> : <InfoIcon />}
