@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import {
   SiTypescript,
   SiAppwrite,
@@ -16,43 +17,86 @@ import {
   SiStreamlit,
   SiClerk,
   SiRos,
+  SiPytorch,
+  SiRaspberrypi,
+  SiDocker,
+  SiGit,
+  SiSpringboot,
+  SiPostgresql,
+  SiJenkins,
+  SiExpress,
+  SiSelenium,
+  SiPostman,
+  SiJira,
+  SiVim,
+  SiNumpy,
+  SiCplusplus,
 } from "react-icons/si";
 import { IoLogoCss3 } from "react-icons/io";
-import { TbBrandThreejs, TbBrandCSharp, TbEaseInOutControlPoints } from "react-icons/tb";
+import { TbBrandThreejs, TbBrandCSharp, TbEaseInOutControlPoints, TbCube3dSphere } from "react-icons/tb";
 import { PiFileSqlFill } from "react-icons/pi";
 import { FaAws } from "react-icons/fa6";
 import { FaJava } from "react-icons/fa";
-import { DiHtml53dEffects } from "react-icons/di";
 import matlabimage from "../assets/images/projects/ballbeam/matlab_icon.png";
 import simulinkimage from "../assets/images/projects/ballbeam/simulink.png";
 
-export const renderIcon = (icon: string, fontSize: string = "1.5rem") => {
-  if (icon == "typescript") return <SiTypescript color="#03fc98" fontSize={fontSize} />;
-  if (icon == "javascript") return <SiJavascript color="#03fc98" fontSize={fontSize} />;
-  if (icon == "html") return <SiHtml5 color="#03fc98" fontSize={fontSize} />;
-  if (icon == "threeJS") return <TbBrandThreejs color="#03fc98" fontSize={fontSize} />;
-  if (icon == "tailwind") return <SiTailwindcss color="#03fc98" fontSize={fontSize} />;
-  if (icon == "css") return <IoLogoCss3 color="#03fc98" fontSize={fontSize} />;
-  if (icon == "mongodb") return <SiMongodb color="#03fc98" fontSize={fontSize} />;
-  if (icon == "python") return <SiPython color="#03fc98" fontSize={fontSize} />;
-  if (icon == "linux") return <SiLinux color="#03fc98" fontSize="1.5rem" />;
-  if (icon == "excel") return <SiMicrosoftexcel color="#03fc98" fontSize={fontSize} />;
-  if (icon == "swift") return <SiSwift color="#03fc98" fontSize={fontSize} />;
-  if (icon == "xcode") return <SiXcode color="#03fc98" fontSize={fontSize} />;
-  if (icon == "html") return <SiHtml5 color="#03fc98" fontSize={fontSize} />;
-  if (icon == "arduino") return <SiArduino color="#03fc98" fontSize={fontSize} />;
-  if (icon == "autocad") return <SiAutocad color="#03fc98" fontSize={fontSize} />;
-  if (icon == "react" || icon == "react-native") return <SiReact color="#03fc98" fontSize={fontSize} />;
-  if (icon == "stream") return <SiStreamlit color="#03fc98" fontSize={fontSize} />;
-  if (icon == "clerk") return <SiClerk color="#03fc98" fontSize={fontSize} />;
-  if (icon == "appwrite") return <SiAppwrite color="#03fc98" fontSize={fontSize} />;
-  if (icon == "c#") return <TbBrandCSharp color="#03fc98" fontSize={fontSize} />;
-  if (icon == "sql") return <PiFileSqlFill color="#03fc98" fontSize={fontSize} />;
-  if (icon == "aws") return <FaAws color="#03fc98" fontSize={fontSize} />;
-  if (icon == "java") return <FaJava color="#03fc98" fontSize={fontSize} />;
-  if (icon == "matlab") return <img src={matlabimage} alt="Matlab" width="30px" height="100%" />;
-  if (icon == "simulink") return <img src={simulinkimage} alt="Simulink" width="30px" height="100%" />;
-  if (icon == "controls") return <TbEaseInOutControlPoints color="#03fc98" fontSize={fontSize} />;
-  if (icon == "ros") return <SiRos color="#03fc98" fontSize={fontSize} />;
-  if (icon == "gazebo") return <DiHtml53dEffects color="#03fc98" fontSize={fontSize} />;
+type IconComponent = (props: { size?: string | number }) => ReactNode;
+
+const icons: Record<string, IconComponent> = {
+  typescript: SiTypescript,
+  javascript: SiJavascript,
+  html: SiHtml5,
+  css: IoLogoCss3,
+  threeJS: TbBrandThreejs,
+  tailwind: SiTailwindcss,
+  mongodb: SiMongodb,
+  python: SiPython,
+  linux: SiLinux,
+  excel: SiMicrosoftexcel,
+  swift: SiSwift,
+  xcode: SiXcode,
+  arduino: SiArduino,
+  autocad: SiAutocad,
+  react: SiReact,
+  "react-native": SiReact,
+  stream: SiStreamlit,
+  clerk: SiClerk,
+  appwrite: SiAppwrite,
+  "c#": TbBrandCSharp,
+  sql: PiFileSqlFill,
+  aws: FaAws,
+  java: FaJava,
+  controls: TbEaseInOutControlPoints,
+  ros: SiRos,
+  gazebo: TbCube3dSphere,
+  pytorch: SiPytorch,
+  raspberrypi: SiRaspberrypi,
+  docker: SiDocker,
+  git: SiGit,
+  springboot: SiSpringboot,
+  postgresql: SiPostgresql,
+  jenkins: SiJenkins,
+  express: SiExpress,
+  selenium: SiSelenium,
+  postman: SiPostman,
+  jira: SiJira,
+  vim: SiVim,
+  numpy: SiNumpy,
+  cplusplus: SiCplusplus,
 };
+
+const imageIcons: Record<string, string> = {
+  matlab: matlabimage,
+  simulink: simulinkimage,
+};
+
+/** Renders a technology icon. Vector icons inherit `currentColor`, so color them with CSS. */
+export const renderIcon = (icon: string, size: string = "1.1rem"): ReactNode => {
+  if (imageIcons[icon]) {
+    return <img src={imageIcons[icon]} alt={icon} style={{ width: size, height: size, objectFit: "contain" }} />;
+  }
+  const Icon = icons[icon];
+  return Icon ? <Icon size={size} /> : null;
+};
+
+export const hasIcon = (icon?: string) => !!icon && (icon in icons || icon in imageIcons);

@@ -1,32 +1,32 @@
-import Box from "@mui/material/Box"
-import { Button, Stack } from "@mui/material"
-import Link from '@mui/material/Link';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import GitHubIcon from '@mui/icons-material/GitHub';
-import MailIcon from '@mui/icons-material/Mail';
-import { useNavigate } from "react-router-dom";
+import { FiArrowUp, FiGithub, FiLinkedin } from "react-icons/fi";
+import { SiMedium } from "react-icons/si";
+import { site } from "../data/site";
+import { scrollToSection } from "../utils/scroll";
 
 function Footer() {
-    const navigate = useNavigate()
-    return (
-        <Box className="flex-footer">
-            <Stack className='contact-icons'>
-                <Link href="https://www.linkedin.com/in/syed-wajih-rizvi" color='inherit' target="_blank" rel="noopener noreferrer">
-                    <LinkedInIcon className="icon"/>
-                </Link>
-                <Link href="https://github.com/syedwajihrizvi" color='inherit' target="_blank" rel="noopener noreferrer">
-                    <GitHubIcon className="icon"/>
-                </Link>
-                <MailIcon className="icon" onClick={() => navigate('/contact')}/>
-            </Stack>
-            <Box className="button-group">
-                <Link href="https://syedwajihrizvi.com/resume.pdf"
-                color="inherit" target="_blank" rel="noopener noreferrer">
-                    <Button className='button button--primary'>Resume</Button>
-                </Link>
-            </Box>
-        </Box>
-    )
+  return (
+    <footer className="footer">
+      <div className="container footer__inner">
+        <p className="muted">
+          © {new Date().getFullYear()} {site.name}. Built with React, TypeScript & Framer Motion.
+        </p>
+        <div className="socials">
+          <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <FiGithub />
+          </a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <FiLinkedin />
+          </a>
+          <a href={site.medium} target="_blank" rel="noopener noreferrer" aria-label="Medium">
+            <SiMedium />
+          </a>
+          <button onClick={() => scrollToSection("top")} aria-label="Back to top" className="footer__top">
+            <FiArrowUp />
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
 }
 
-export default Footer
+export default Footer;

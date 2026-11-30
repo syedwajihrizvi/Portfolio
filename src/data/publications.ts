@@ -1,0 +1,43 @@
+import introToAutonomousNavigation from "../assets/images/publications/intro_to_auto.webp";
+import pathPlanning from "../assets/images/publications/path-planning.jpg";
+
+export interface Publication {
+  title: string;
+  description: string;
+  kind: "Technical Report" | "Article";
+  venue: string;
+  url: string;
+  image?: string;
+  authors?: string;
+  highlights?: string[];
+}
+
+export const publications: Publication[] = [
+  {
+    title: "Low-Cost Agent Selection for Dual Franka Emika Panda Arms",
+    description:
+      "A diffusion policy trained on MoveIt demonstrations proposes trajectories for both arms at once, guided by differentiable forward kinematics, to decide which arm should perform each task.",
+    kind: "Technical Report",
+    venue: "ECE 780 Robot Learning · University of Waterloo",
+    url: "/dual_panda_diffusion_report.pdf",
+    authors: "H. Ahmad, S. Rizvi, I. Mann, J. Dahlke",
+    highlights: ["0.16 s vs 0.38 s decision time", "96.2% hybrid success", "600 held-out tasks"],
+  },
+  {
+    title: "Introduction to Autonomous Mobile Navigation via Turtlesim",
+    description:
+      "A hands-on guide to feedback linearization, NID control, and reactive barrier functions using ROS 2 and Turtlesim.",
+    kind: "Article",
+    venue: "Medium",
+    url: "https://medium.com/@syedwajihrizvi2000/introduction-to-autonomous-mobile-navigation-via-turtlesim-e495cbd17614",
+    image: introToAutonomousNavigation,
+  },
+  {
+    title: "Application of A* and NID for Obstacle Avoidance in Turtlesim",
+    description: "Combining A* path planning with near-identity diffeomorphism control to navigate obstacles in Turtlesim.",
+    kind: "Article",
+    venue: "Medium",
+    url: "https://medium.com/@syedwajihrizvi2000/autonomous-robot-navigation-with-a-and-near-identity-diffeomorphism-in-ros-2-75d2f6328ec2",
+    image: pathPlanning,
+  },
+];

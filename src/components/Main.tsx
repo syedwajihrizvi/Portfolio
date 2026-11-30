@@ -1,66 +1,92 @@
-import Box from '@mui/material/Box'
-import SideBar from './SideBar'
-import Footer from './Footer'
-import { ThemeProvider, createTheme } from '@mui/material/styles';
-import CssBaseline from '@mui/material/CssBaseline'
-import "../App.css"
-import "../assets/css/main.css"
-import { Outlet, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from "react";
+import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
+import Nav from "./Nav";
+import Footer from "./Footer";
+import Hero from "./sections/Hero";
+import About from "./sections/About";
+import Skills from "./sections/Skills";
+import Experience from "./sections/Experience";
+import Projects from "./sections/Projects";
+import Publications from "./sections/Publications";
+import Contact from "./sections/Contact";
+import { sections } from "../data/site";
+import { scrollToSection } from "../utils/scroll";
+import "../styles/global.css";
 
-const darkTheme = createTheme({
-    palette: {
-      mode: 'dark',
-    },
-});
-
-function Main() {
-    const location = useLocation()
-    useEffect(() => {
-        const mouseSpotlight = document.documentElement.querySelector('.mouse-spotlight') as HTMLElement
-        document.addEventListener('mousemove', (event) => {
-            if (mouseSpotlight)
-                mouseSpotlight.style.left = `${event.clientX}px`
-                mouseSpotlight.style.top = `${event.clientY}px`
-                mouseSpotlight.style.opacity = '1'
-        })
-
-        document.addEventListener('mouseleave', () => {
-            if (mouseSpotlight)
-                mouseSpotlight.style.left = '0'
-                mouseSpotlight.style.top = '0'
-                mouseSpotlight.style.opacity = '0'
-        })
-    })
-
-    useEffect(() => {
-        // Example: Scroll to top on route change
-        const main = document.querySelector('.main')
-        main?.scrollTo(0, 0)
-
-        // You can add other actions here
-    }, [location]); // Dependency array ensures this runs when location changes
-
-    return (
-        <ThemeProvider theme={darkTheme}>
-            <div className="mouse-spotlight-container">
-                <div className='mouse-spotlight'></div>
-            </div>
-            <CssBaseline>
-                <Box className="main-grid">
-                    <Box className="sidebar">
-                        <SideBar/>
-                    </Box>
-                    <Box className="main">
-                        <Outlet/>
-                    </Box>
-                    <Box className="footer">
-                        <Footer/>
-                    </Box>
-                </Box>
-            </CssBaseline>
-        </ThemeProvider>
-    )
+/** Tracks which section is currently in the middle band of the viewport. */
+function useActiveSection() {
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const els = sections.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => observer.observe(el));
+    const onScroll = () => window.scrollY < 200 && setActive("");
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+  return active;
 }
 
-export default Main
+function Main() {
+  const active = useActiveSection();
+  const spotlight = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
+
+  // Old routes like /projects still work: jump to that section on first load.
+  useEffect(() => {
+    const id = window.location.pathname.replace(/^\/+|\/+$/g, "");
+    if (id && sections.some((s) => s.id === id)) {
+      requestAnimationFrame(() => scrollToSection(id, "auto"));
+    }
+  }, []);
+
+  useEffect(() => {
+    const el = spotlight.current;
+    if (!el || window.matchMedia("(pointer: coarse)").matches) return;
+    const move = (e: PointerEvent) => {
+      el.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      el.style.opacity = "1";
+    };
+    const leave = () => (el.style.opacity = "0");
+    window.addEventListener("pointermove", move);
+    document.addEventListener("pointerleave", leave);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <motion.div className="scroll-progress" style={{ scaleX: progress }} />
+      <div className="backdrop" aria-hidden>
+        <div className="backdrop__grid" />
+        <div className="backdrop__orb backdrop__orb--a" />
+        <div className="backdrop__orb backdrop__orb--b" />
+        <div className="backdrop__spotlight" ref={spotlight} />
+      </div>
+      <Nav active={active} />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Publications />
+        <Contact />
+      </main>
+      <Footer />
+    </MotionConfig>
+  );
+}
+
+export default Main;
