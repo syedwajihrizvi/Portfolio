@@ -7,7 +7,7 @@ import { projects } from "../../data/projects";
 import { publications } from "../../data/publications";
 import { scrollToSection } from "../../utils/scroll";
 
-const focusWords = ["robot learning", "motion planning", "control systems", "full-stack software"];
+const focusWords = ["robots", "AI for robots", "motion planners", "control systems", "full-stack software"];
 
 const container = {
   hidden: {},
