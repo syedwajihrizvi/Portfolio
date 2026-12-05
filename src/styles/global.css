@@ -1453,6 +1453,13 @@ main {
   flex-direction: column;
   gap: 14px;
 }
+.modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
 .modal__title {
   font-size: 1.6rem;
   font-weight: 700;

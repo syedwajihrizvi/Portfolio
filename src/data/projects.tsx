@@ -32,6 +32,8 @@ export interface Metric {
 }
 
 export interface Project {
+  /** URL name: the project opens at /projects/<slug>. Keep it stable once shared. */
+  slug: string;
   title: string;
   summary: string;
   description: string;
@@ -55,6 +57,7 @@ export interface MinorProject {
 
 export const projects: Project[] = [
   {
+    slug: "dual-panda-diffusion",
     title: "Diffusion-Based Arm Selection for Dual Panda Arms",
     summary:
       "A guided diffusion policy decides which of two robot arms should take each pick-and-place task, 2.4× faster than MoveIt.",
@@ -96,6 +99,7 @@ export const projects: Project[] = [
     paper: "/dual_panda_diffusion_report.pdf",
   },
   {
+    slug: "vla-arm",
     title: "VLA Manipulator Arm",
     summary:
       "A 6-DOF arm built from scratch with servo motors, an STM32 controller, and custom inverse kinematics, heading toward learned control.",
@@ -123,6 +127,7 @@ export const projects: Project[] = [
     status: "In progress",
   },
   {
+    slug: "panda-pick-and-place",
     title: "Franka Emika Panda Pick and Place",
     summary: "Autonomous pick-and-place on a 7-DOF Panda arm with inverse kinematics and joint-space PD control.",
     description: `Autonomous pick-and-place manipulation using a 7-DOF Franka Emika Panda robotic arm in simulation. Inverse
@@ -158,6 +163,7 @@ export const projects: Project[] = [
     github: "https://github.com/syedwajihrizvi/6_dof",
   },
   {
+    slug: "astar-turtlebot",
     title: "A* Path Traversal for TurtleBot3",
     summary: "Occupancy-grid A* planning with AMCL + EKF localization and a custom path-following controller.",
     description: `Autonomous path planning and traversal for a TurtleBot3 in a simulated maze. A custom occupancy grid is
@@ -190,6 +196,7 @@ export const projects: Project[] = [
     github: "https://github.com/syedwajihrizvi/astar",
   },
   {
+    slug: "omnidirectional-robot",
     title: "Autonomous Omnidirectional Robot with LiDAR",
     summary: "A mecanum-wheeled capstone robot that follows paths imported from AutoCAD using LiDAR localization.",
     description: `An omnidirectional, mecanum-wheeled autonomous robot that can navigate any given path in an enclosed room,
@@ -208,6 +215,7 @@ export const projects: Project[] = [
     media: { type: "video", sources: [paintVideoOne, paintVideoThree, paintVideoTwo] },
   },
   {
+    slug: "hockey-robot",
     title: "Hockey Player Robot",
     summary: "A mobile manipulator that navigates, grabs a hockey stick, and shoots a puck using CLF/CBF control.",
     description: `A two-robot pass-and-shoot hockey task on DJI RoboMaster EP robots. Each robot autonomously navigates to a
@@ -231,6 +239,7 @@ export const projects: Project[] = [
     paper: "/hockey_robot_report.pdf",
   },
   {
+    slug: "ball-and-beam",
     title: "Ball and Beam Balance",
     summary: "Cascaded discrete control of a ball on a servo-driven beam, with anti-stiction compensation.",
     description: `A classical control project that stabilizes and positions a steel ball on a double-rod beam driven by a DC
@@ -262,6 +271,7 @@ export const projects: Project[] = [
     media: { type: "video", sources: [ballandbeamVideo], playbackRate: 2 },
   },
   {
+    slug: "hirvo",
     title: "Hirvo",
     summary: "An AI-powered job search and recruitment platform with quick apply, AI matching, and in-app video calls.",
     description: `Hirvo started as a passion project to broaden my skills, and it quickly became something much bigger.
@@ -283,6 +293,7 @@ export const projects: Project[] = [
     live: "https://hirvo.ca/",
   },
   {
+    slug: "iphone-16",
     title: "iPhone 16",
     summary: "An Apple-inspired product site with interactive Three.js models and GSAP animations.",
     description: `An Apple-inspired website for the iPhone 16 and iPhone 16 Pro, with interactive 3D models built in Three.js and
@@ -299,6 +310,7 @@ export const projects: Project[] = [
     live: "https://syed-rizvi-iphone-16.netlify.app/",
   },
   {
+    slug: "iphone-15",
     title: "iPhone 15",
     summary: "A launch site with an Apple-style video carousel and configurable 3D models.",
     description: `A launch site for the iPhone 15 built with React, GSAP, Three.js, and Tailwind. It features a video carousel
@@ -314,6 +326,7 @@ export const projects: Project[] = [
     live: "https://syed-rizvi-iphone-15.netlify.app/",
   },
   {
+    slug: "airbnb",
     title: "Airbnb",
     summary: "A responsive, hand-built landing page tribute to the Airbnb brand.",
     description: `A responsive landing page inspired by the look and feel of the Airbnb brand, built with plain HTML, CSS, and
@@ -333,6 +346,14 @@ export const projects: Project[] = [
     live: "https://syed-rizvi-air-bnb-parody.netlify.app",
   },
 ];
+
+export const projectPath = (p: Project) => `/projects/${p.slug}`;
+
+/** Finds the project named by a path like /projects/hockey-robot. */
+export const projectFromPath = (pathname: string) => {
+  const [section, slug] = pathname.split("/").filter(Boolean);
+  return section === "projects" && slug ? projects.find((p) => p.slug === slug) : undefined;
+};
 
 export const minorProjects: MinorProject[] = [
   {

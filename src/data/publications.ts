@@ -24,6 +24,16 @@ export const publications: Publication[] = [
     highlights: ["0.16 s vs 0.38 s decision time", "96.2% hybrid success", "600 held-out tasks"],
   },
   {
+    title: "Two-Robot Pass-and-Shoot Hockey with NID and CLF/CBF Control",
+    description:
+      "Two DJI RoboMaster EP robots grab hockey sticks, pass, and shoot a puck, using near-identity diffeomorphism control and a CLF/CBF quadratic program for collision-free navigation, validated in a custom ROS 2 simulator and on hardware.",
+    kind: "Technical Report",
+    venue: "ECE 687 · University of Waterloo",
+    url: "/hockey_robot_report.pdf",
+    authors: "S. Rizvi, G. Wu",
+    highlights: ["75% goals in simulation", "100% passes received", "0.10 m arrival tolerance"],
+  },
+  {
     title: "Introduction to Autonomous Mobile Navigation via Turtlesim",
     description:
       "A hands-on guide to feedback linearization, NID control, and reactive barrier functions using ROS 2 and Turtlesim.",

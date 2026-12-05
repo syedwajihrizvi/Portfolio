@@ -1,8 +1,25 @@
-import { forwardRef, useEffect, useMemo, useState } from "react";
+import { forwardRef, useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { FiArrowUpRight, FiExternalLink, FiFileText, FiFolder, FiGithub, FiMaximize2, FiX } from "react-icons/fi";
-import { minorProjects, projects, type Project, type ProjectCategory } from "../../data/projects";
+import {
+  FiArrowUpRight,
+  FiCheck,
+  FiExternalLink,
+  FiFileText,
+  FiFolder,
+  FiGithub,
+  FiLink,
+  FiMaximize2,
+  FiX,
+} from "react-icons/fi";
+import {
+  minorProjects,
+  projectFromPath,
+  projectPath,
+  projects,
+  type Project,
+  type ProjectCategory,
+} from "../../data/projects";
 import { renderIcon } from "../../utils/icons";
 import SectionHeading from "../ui/SectionHeading";
 import Reveal from "../ui/Reveal";
@@ -121,6 +138,24 @@ const ProjectCard = forwardRef<HTMLElement, CardProps>(function ProjectCard({ pr
   );
 });
 
+function CopyLinkButton({ project }: { project: Project }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.origin + projectPath(project));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard can be blocked (e.g. insecure context); the URL bar still has the link.
+    }
+  };
+  return (
+    <button className="btn btn--ghost btn--sm" onClick={copy}>
+      {copied ? <FiCheck /> : <FiLink />} {copied ? "Copied" : "Copy link"}
+    </button>
+  );
+}
+
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -178,7 +213,10 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               </li>
             ))}
           </ul>
-          <ProjectLinks project={project} />
+          <div className="modal__actions">
+            <ProjectLinks project={project} />
+            <CopyLinkButton project={project} />
+          </div>
         </div>
       </motion.div>
     </motion.div>
@@ -187,7 +225,18 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
 function Projects() {
   const [filter, setFilter] = useState<Filter>("All");
-  const [selected, setSelected] = useState<Project | null>(null);
+  // A deep link like /projects/hockey-robot opens that project's popup on load.
+  const [selected, setSelected] = useState<Project | null>(() => projectFromPath(window.location.pathname) ?? null);
+
+  // Mirror the open project in the URL so it can be copied and shared.
+  const open = useCallback((p: Project) => {
+    setSelected(p);
+    window.history.replaceState(null, "", projectPath(p));
+  }, []);
+  const close = useCallback(() => {
+    setSelected(null);
+    window.history.replaceState(null, "", "/projects");
+  }, []);
 
   const visible = useMemo(
     () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
@@ -233,7 +282,7 @@ function Projects() {
                 key={p.title}
                 project={p}
                 featured={i === 0 && p === projects[0]}
-                onOpen={() => setSelected(p)}
+                onOpen={() => open(p)}
               />
             ))}
           </AnimatePresence>
@@ -269,7 +318,7 @@ function Projects() {
 
       {createPortal(
         <AnimatePresence>
-          {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
+          {selected && <ProjectModal project={selected} onClose={close} />}
         </AnimatePresence>,
         document.body,
       )}

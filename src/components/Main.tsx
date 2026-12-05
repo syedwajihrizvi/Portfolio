@@ -10,6 +10,7 @@ import Projects from "./sections/Projects";
 import Publications from "./sections/Publications";
 import Contact from "./sections/Contact";
 import { sections } from "../data/site";
+import { projectFromPath } from "../data/projects";
 import { scrollToSection } from "../utils/scroll";
 import "../styles/global.css";
 
@@ -41,11 +42,16 @@ function Main() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
 
-  // Old routes like /projects still work: jump to that section on first load.
+  // Routes like /projects (or /projects/hockey-robot) jump to that section on first load.
   useEffect(() => {
-    const id = window.location.pathname.replace(/^\/+|\/+$/g, "");
+    const path = window.location.pathname;
+    const [id, sub] = path.split("/").filter(Boolean);
     if (id && sections.some((s) => s.id === id)) {
-      requestAnimationFrame(() => scrollToSection(id, "auto"));
+      requestAnimationFrame(() => {
+        scrollToSection(id, "auto");
+        // scrollToSection rewrites the URL to /projects; keep a valid project link so Projects can show it.
+        if (sub && projectFromPath(path)) window.history.replaceState(null, "", path);
+      });
     }
   }, []);
 
