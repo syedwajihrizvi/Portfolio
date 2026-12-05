@@ -7,7 +7,7 @@ const education = [
     degree: "Master of Engineering, Electrical & Computer Engineering",
     detail: "Specialization in Artificial Intelligence & Machine Learning",
     school: "University of Waterloo",
-    period: "Current",
+    period: "2026 – 2028",
   },
   {
     degree: "Mechanical Engineering and Computer Science",

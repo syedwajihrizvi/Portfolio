@@ -41,7 +41,7 @@ function Nav({ active }: Props) {
         >
           <span className="nav__logo-mark">SR</span>
           <span className="nav__logo-text">
-            syed<span className="accent">.</span>rizvi
+            syed<span className="accent">.</span>wajih<span className="accent">.</span>rizvi
           </span>
         </a>
 

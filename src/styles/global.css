@@ -1236,6 +1236,40 @@ main {
   color: var(--text-dim);
   font-size: 0.95rem;
 }
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0;
+}
+.metric {
+  flex: 1 1 0;
+  min-width: 110px;
+  max-width: 220px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(52, 211, 153, 0.18);
+  background: rgba(52, 211, 153, 0.05);
+}
+.metric--sample {
+  border: 1px dashed #f59e0b;
+}
+.metric__value {
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+}
+.metric__label {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  line-height: 1.35;
+}
+.modal__body .metrics {
+  margin: 14px 0 4px;
+}
 .project-card__footer {
   margin-top: auto;
   padding-top: 8px;

@@ -31,6 +31,7 @@ import {
   SiVim,
   SiNumpy,
   SiCplusplus,
+  SiStmicroelectronics,
 } from "react-icons/si";
 import { IoLogoCss3 } from "react-icons/io";
 import { TbBrandThreejs, TbBrandCSharp, TbEaseInOutControlPoints, TbCube3dSphere } from "react-icons/tb";
@@ -83,6 +84,7 @@ const icons: Record<string, IconComponent> = {
   vim: SiVim,
   numpy: SiNumpy,
   cplusplus: SiCplusplus,
+  stm32: SiStmicroelectronics,
 };
 
 const imageIcons: Record<string, string> = {

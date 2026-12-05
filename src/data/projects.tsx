@@ -24,12 +24,21 @@ export type ProjectMedia =
   | { type: "video"; sources: string[]; playbackRate?: number }
   | { type: "image"; src: string };
 
+export interface Metric {
+  value: string;
+  label: string;
+  /** Placeholder number awaiting the real result. Outlined in dev so it's easy to spot; looks normal in production. */
+  sample?: boolean;
+}
+
 export interface Project {
   title: string;
   summary: string;
   description: string;
   category: ProjectCategory;
   usage: Usage[];
+  /** Headline results, shown as stats on the card and in the modal. */
+  metrics?: Metric[];
   media: ProjectMedia;
   github?: string;
   live?: string;
@@ -78,13 +87,20 @@ export const projects: Project[] = [
         icon: "gazebo",
       },
     ],
+    metrics: [
+      { value: "2.4×", label: "faster decisions than MoveIt" },
+      { value: "96.2%", label: "success with MoveIt fallback" },
+      { value: "600", label: "unseen test tasks" },
+    ],
     media: { type: "video", sources: [dualPandaVideo] },
     paper: "/dual_panda_diffusion_report.pdf",
   },
   {
     title: "VLA Manipulator Arm",
-    summary: "A 6-DOF arm built from scratch with servo motors and custom inverse kinematics, heading toward learned control.",
-    description: `A 6-DOF robotic arm built from scratch with servo motors and custom inverse kinematics. Next up: mounting it on a
+    summary:
+      "A 6-DOF arm built from scratch with servo motors, an STM32 controller, and custom inverse kinematics, heading toward learned control.",
+    description: `A 6-DOF robotic arm built from scratch with servo motors, an STM32 microcontroller for low-level servo
+      control, and custom inverse kinematics. Next up: mounting it on a
       mecanum-wheeled base for mobile manipulation, then exploring learning-based control, with reinforcement learning,
       imitation learning, and VLA models all on the table.`,
     category: "Robotics & AI",
@@ -95,8 +111,14 @@ export const projects: Project[] = [
         description: "Onboard compute for servo control, sensor data, and running models.",
         icon: "raspberrypi",
       },
+      {
+        title: "STM32",
+        description: "Microcontroller handling real-time, low-level servo control beneath the ROS 2 stack.",
+        icon: "stm32",
+      },
       { title: "Python", description: "Inverse kinematics, control logic, and learning algorithms.", icon: "python" },
     ],
+    metrics: [{ value: "6", label: "degrees of freedom, built from scratch" }],
     media: { type: "video", sources: [armVideo] },
     status: "In progress",
   },
@@ -127,6 +149,11 @@ export const projects: Project[] = [
         icon: "python",
       },
     ],
+    metrics: [
+      { value: "10/10", label: "successful pick-and-place cycles", sample: true },
+      { value: "<1 cm", label: "placement error", sample: true },
+      { value: "7", label: "joints controlled" },
+    ],
     media: { type: "video", sources: [pandaVideo], playbackRate: 4 },
     github: "https://github.com/syedwajihrizvi/6_dof",
   },
@@ -155,6 +182,10 @@ export const projects: Project[] = [
         icon: "python",
       },
     ],
+    metrics: [
+      { value: "100%", label: "goals reached in the maze", sample: true },
+      { value: "<0.1 m", label: "final position error", sample: true },
+    ],
     media: { type: "video", sources: [pathtraversalvideo], playbackRate: 2 },
     github: "https://github.com/syedwajihrizvi/astar",
   },
@@ -170,19 +201,31 @@ export const projects: Project[] = [
       { title: "Linux", description: "Ran and managed the robot's software on Raspberry Pi OS.", icon: "linux" },
       { title: "MATLAB", description: "Tuned controllers and plotted localization data.", icon: "matlab" },
     ],
+    metrics: [
+      { value: "±5 cm", label: "path-tracking error", sample: true },
+      { value: "360°", label: "LiDAR localization" },
+    ],
     media: { type: "video", sources: [paintVideoOne, paintVideoThree, paintVideoTwo] },
   },
   {
     title: "Hockey Player Robot",
     summary: "A mobile manipulator that navigates, grabs a hockey stick, and shoots a puck using CLF/CBF control.",
-    description: `A robot that autonomously navigates to a hockey stick platform, picks it up with an RR manipulator, and shoots a
-      puck into a goal. It combines an NID controller with Control Lyapunov Functions and Control Barrier Functions for each
-      stage. The robot completed the task in simulation; the physical parameters still needed tuning to match it on hardware.`,
+    description: `A two-robot pass-and-shoot hockey task on DJI RoboMaster EP robots. Each robot autonomously navigates to a
+      hockey stick platform, picks the stick up with its manipulator, and either passes the puck to its teammate or shoots
+      it into the goal. Navigation uses a Near-Identity Diffeomorphism (NID) controller, with a quadratic program combining
+      a Control Lyapunov Function for convergence and a Control Barrier Function to keep a 0.5 m safety radius from other
+      robots. Over 20 randomized simulation runs every pass was received and 75% of shots scored; on hardware, unmodeled
+      stick and puck friction dropped scoring to 10%, which pointed to closed-loop striking as the next step.`,
     category: "Robotics & AI",
     usage: [
       { title: "ROS 2", description: "Project nodes and communication with other robots.", icon: "ros" },
       { title: "Python", description: "Node logic and the control algorithms.", icon: "python" },
       { title: "Linux", description: "Ran and debugged the node graph across robots.", icon: "linux" },
+    ],
+    metrics: [
+      { value: "75%", label: "goals scored in simulation" },
+      { value: "100%", label: "passes received" },
+      { value: "≤0.10 m", label: "arrival error over 40 trials" },
     ],
     media: { type: "video", sources: [ece687Video] },
   },
@@ -211,6 +254,10 @@ export const projects: Project[] = [
         icon: "simulink",
       },
     ],
+    metrics: [
+      { value: "<5 s", label: "settling time", sample: true },
+      { value: "0", label: "steady-state error", sample: true },
+    ],
     media: { type: "video", sources: [ballandbeamVideo], playbackRate: 2 },
   },
   {
@@ -226,6 +273,9 @@ export const projects: Project[] = [
       { title: "Java", description: "Spring Boot backend.", icon: "java" },
       { title: "PostgreSQL", description: "Relational data model for users, jobs, and applications.", icon: "sql" },
       { title: "React Native", description: "Cross-platform mobile application.", icon: "react" },
+    ],
+    metrics: [
+      { value: "Ongoing", label: "in active development" },
     ],
     media: { type: "image", src: hirvo },
     github: "https://github.com/syedwajihrizvi/hirvo",

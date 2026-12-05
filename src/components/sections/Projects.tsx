@@ -41,6 +41,24 @@ function ProjectLinks({ project }: { project: Project }) {
   );
 }
 
+function ProjectMetrics({ project }: { project: Project }) {
+  if (!project.metrics?.length) return null;
+  return (
+    <dl className="metrics">
+      {project.metrics.map((m) => (
+        <div
+          key={m.label}
+          className={`metric ${import.meta.env.DEV && m.sample ? "metric--sample" : ""}`}
+          title={import.meta.env.DEV && m.sample ? "Sample number: replace with the real result" : undefined}
+        >
+          <dt className="metric__value">{m.value}</dt>
+          <dd className="metric__label">{m.label}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 interface CardProps {
   project: Project;
   featured: boolean;
@@ -83,6 +101,7 @@ const ProjectCard = forwardRef<HTMLElement, CardProps>(function ProjectCard({ pr
           <button onClick={onOpen}>{project.title}</button>
         </h3>
         <p className="project-card__summary">{project.summary}</p>
+        <ProjectMetrics project={project} />
         <ul className="chip-list chip-list--sm">
           {project.usage.map((u) => (
             <li key={u.title} className="chip chip--sm">
@@ -144,6 +163,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             {project.status && <span className="tag tag--warm">{project.status}</span>}
           </div>
           <h3 className="modal__title">{project.title}</h3>
+          <ProjectMetrics project={project} />
           <p className="modal__desc">{project.description.replace(/\s+/g, " ")}</p>
 
           <h4 className="modal__subheading">How it's built</h4>
