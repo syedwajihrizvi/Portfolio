@@ -228,6 +228,7 @@ export const projects: Project[] = [
       { value: "≤0.10 m", label: "arrival error over 40 trials" },
     ],
     media: { type: "video", sources: [ece687Video] },
+    paper: "/hockey_robot_report.pdf",
   },
   {
     title: "Ball and Beam Balance",

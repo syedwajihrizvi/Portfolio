@@ -535,8 +535,8 @@ main {
   background: var(--gradient);
   color: #03140d;
   font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.02em;
+  font-size: 0.68rem;
+  letter-spacing: 0;
   transition: transform 0.4s var(--ease);
 }
 .nav__logo:hover .nav__logo-mark {
