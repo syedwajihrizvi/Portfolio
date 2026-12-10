@@ -59,7 +59,7 @@ function About() {
             <Reveal delay={0.16}>
               <p>
                 I came to robotics with a strong software foundation. I started programming in 2018 and spent four years
-                at Ford Motor Company, most recently as a Lead Software Automation Engineer, building test frameworks and
+                at Ford Motor Company, most recently as a Software Engineer, building test frameworks and
                 CI pipelines for next-generation vehicle software. I bring the same habits to robotics: code that is
                 tested, maintainable, and ready to run on real hardware.
               </p>

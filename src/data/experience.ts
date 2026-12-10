@@ -28,10 +28,10 @@ export const experience: Experience[] = [
   },
   {
     company: "Ford Motor Company",
-    position: "Lead Software Automation Engineer",
+    position: "Software Engineer",
     location: "Kanata, ON",
     period: "2023 — 2025",
-    description: `Lead automation engineer for several cloud components critical to Ford's next-generation vehicles, owning
+    description: `Software engineer on several cloud components critical to Ford's next-generation vehicles, owning
       functional, integration, and hardware testing. My components ranked highest in testing scores and code coverage
       across Ford's FNV4 software team.`,
     skills: ["Python", "Automation", "Docker", "Jenkins", "Git", "Linux", "Integration Testing", "Hardware Testing", "TestRail", "Slash"],
