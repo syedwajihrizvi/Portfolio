@@ -11,6 +11,7 @@ import pathtraversalvideo from "../assets/videos/path-traversal-turtlebot.mp4";
 import pandaVideo from "../assets/videos/panda_pick_place.mp4";
 import armVideo from "../assets/videos/arm_test.mp4";
 import dualPandaVideo from "../assets/videos/dual_panda_diffusion.mp4";
+import strawberryCart from "../assets/images/projects/strawberry/cart.jpg";
 
 export interface Usage {
   title: string;
@@ -161,6 +162,48 @@ export const projects: Project[] = [
     ],
     media: { type: "video", sources: [pandaVideo], playbackRate: 4 },
     github: "https://github.com/syedwajihrizvi/6_dof",
+  },
+  {
+    slug: "strawberry-runner-detection",
+    title: "Strawberry Runner Detection for a Robotic Cutter",
+    summary:
+      "Field-collected farm images and 12 benchmarked neural networks to spot strawberry runners, the first step toward a robot that cuts them.",
+    description: `Growers cut strawberry runners by hand because they drain resources from the fruit, and a robotic cutter first
+      has to tell a runner from a look-alike leaf stalk. Our team of four built three versions of a sensor cart that
+      straddles a strawberry row and recorded at a working farm, keeping 6,549 RealSense D405 frames across a sunny and an
+      overcast day. My main focus was this field data collection. SAM 3 drafted runner masks from a text prompt, which we
+      corrected by hand in CVAT. The team then benchmarked 12 neural networks (YOLO26, DINOv3, U-Net, and SegFormer variants)
+      in two controlled experiments: data augmentation raised detection for every model, and adding runner-free training
+      images cut false alarms by 57% without hurting detection. The recommended model, YOLO26s, found 84.1% of runners,
+      flagged only 1.0% of empty frames, and runs at 29 ms per frame. ME 744 project, University of Waterloo.`,
+    category: "Robotics & AI",
+    usage: [
+      {
+        title: "RealSense D405 / ROS 2",
+        description:
+          "Field data collection from a custom farm cart: ROS 2 camera drivers on a Jetson, three sensor setups compared, and 34,176 recorded frames filtered to 6,549 with optical flow.",
+        icon: "ros",
+      },
+      {
+        title: "SAM 3 + CVAT",
+        description:
+          "Text-prompted SAM 3 drafted runner masks for 2,064 frames; drafts were corrected by hand in CVAT to build the training and test labels.",
+        icon: "labels",
+      },
+      {
+        title: "PyTorch / Neural Networks",
+        description:
+          "Benchmarked 12 segmentation networks across 72+ training runs, comparing accuracy, false alarms, and speed for use on a moving cart.",
+        icon: "pytorch",
+      },
+    ],
+    metrics: [
+      { value: "84.1%", label: "of runners found" },
+      { value: "1.0%", label: "false alarms on empty frames" },
+      { value: "6,549", label: "field frames collected" },
+    ],
+    media: { type: "image", src: strawberryCart },
+    paper: "/strawberry_runner_report.pdf",
   },
   {
     slug: "astar-turtlebot",
