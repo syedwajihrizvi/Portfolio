@@ -32,9 +32,10 @@ import {
   SiNumpy,
   SiCplusplus,
   SiStmicroelectronics,
+  SiHuggingface,
 } from "react-icons/si";
 import { IoLogoCss3 } from "react-icons/io";
-import { TbBrandThreejs, TbBrandCSharp, TbEaseInOutControlPoints, TbCube3dSphere, TbPolygon } from "react-icons/tb";
+import { TbBrandThreejs, TbBrandCSharp, TbEaseInOutControlPoints, TbCube3dSphere, TbPolygon, TbTopologyStar3 } from "react-icons/tb";
 import { PiFileSqlFill } from "react-icons/pi";
 import { FaAws } from "react-icons/fa6";
 import { FaJava } from "react-icons/fa";
@@ -86,6 +87,8 @@ const icons: Record<string, IconComponent> = {
   cplusplus: SiCplusplus,
   stm32: SiStmicroelectronics,
   labels: TbPolygon,
+  huggingface: SiHuggingface,
+  network: TbTopologyStar3,
 };
 
 const imageIcons: Record<string, string> = {

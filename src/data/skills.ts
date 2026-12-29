@@ -33,6 +33,8 @@ export const skillGroups: SkillGroup[] = [
       { name: "Imitation Learning" },
       { name: "LeRobot" },
       { name: "NumPy", icon: "numpy" },
+      { name: "Hugging Face", icon: "huggingface" },
+      { name: "Gradio" },
       { name: "CNNs" },
       { name: "Transformers" },
       { name: "RGB-D Perception" },

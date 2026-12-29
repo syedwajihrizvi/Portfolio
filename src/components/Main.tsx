@@ -10,7 +10,7 @@ import Projects from "./sections/Projects";
 import Publications from "./sections/Publications";
 import Contact from "./sections/Contact";
 import { sections } from "../data/site";
-import { projectFromPath } from "../data/projects";
+import { filterFromPath, projectFromPath } from "../data/projects";
 import { scrollToSection } from "../utils/scroll";
 import "../styles/global.css";
 
@@ -49,8 +49,8 @@ function Main() {
     if (id && sections.some((s) => s.id === id)) {
       requestAnimationFrame(() => {
         scrollToSection(id, "auto");
-        // scrollToSection rewrites the URL to /projects; keep a valid project link so Projects can show it.
-        if (sub && projectFromPath(path)) window.history.replaceState(null, "", path);
+        // scrollToSection rewrites the URL to /projects; keep a valid project or filter link so Projects can show it.
+        if (sub && (projectFromPath(path) || filterFromPath(path))) window.history.replaceState(null, "", path);
       });
     }
   }, []);

@@ -11,3 +11,18 @@ export function scrollToSection(id: string, behavior: ScrollBehavior = "smooth")
   window.scrollTo({ top, behavior });
   window.history.replaceState(null, "", `/${id}`);
 }
+
+const SHOW_PROJECTS = "show-projects";
+
+/** Scrolls to the projects and picks a filter, from anywhere on the page. */
+export function showProjects(filter: string) {
+  scrollToSection("projects");
+  window.dispatchEvent(new CustomEvent(SHOW_PROJECTS, { detail: filter }));
+}
+
+/** Runs `handler` with the filter whenever showProjects is called. Returns a function that stops listening. */
+export function onShowProjects(handler: (filter: string) => void) {
+  const listen = (e: Event) => handler((e as CustomEvent<string>).detail);
+  window.addEventListener(SHOW_PROJECTS, listen);
+  return () => window.removeEventListener(SHOW_PROJECTS, listen);
+}

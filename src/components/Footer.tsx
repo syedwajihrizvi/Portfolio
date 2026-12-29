@@ -1,5 +1,5 @@
 import { FiArrowUp, FiGithub, FiLinkedin } from "react-icons/fi";
-import { SiMedium } from "react-icons/si";
+import { SiHuggingface, SiMedium } from "react-icons/si";
 import { site } from "../data/site";
 import { scrollToSection } from "../utils/scroll";
 
@@ -19,6 +19,9 @@ function Footer() {
           </a>
           <a href={site.medium} target="_blank" rel="noopener noreferrer" aria-label="Medium">
             <SiMedium />
+          </a>
+          <a href={site.huggingface} target="_blank" rel="noopener noreferrer" aria-label="Hugging Face">
+            <SiHuggingface />
           </a>
           <button onClick={() => scrollToSection("top")} aria-label="Back to top" className="footer__top">
             <FiArrowUp />

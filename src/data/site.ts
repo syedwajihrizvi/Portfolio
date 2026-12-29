@@ -5,6 +5,7 @@ export const site = {
   github: "https://github.com/syedwajihrizvi",
   linkedin: "https://www.linkedin.com/in/syed-wajih-rizvi",
   medium: "https://medium.com/@syedwajihrizvi2000",
+  huggingface: "https://huggingface.co/syedrizvi786",
 };
 
 export const sections = [

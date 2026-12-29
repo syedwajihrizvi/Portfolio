@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiArrowRight, FiGithub, FiLinkedin, FiMail, FiMapPin } from "react-icons/fi";
-import { SiMedium } from "react-icons/si";
+import { SiHuggingface, SiMedium } from "react-icons/si";
 import { site } from "../../data/site";
 import { projects } from "../../data/projects";
 import { publications } from "../../data/publications";
@@ -115,6 +115,9 @@ function Hero() {
             </a>
             <a href={site.medium} target="_blank" rel="noopener noreferrer" aria-label="Medium">
               <SiMedium />
+            </a>
+            <a href={site.huggingface} target="_blank" rel="noopener noreferrer" aria-label="Hugging Face">
+              <SiHuggingface />
             </a>
           </div>
         </motion.div>

@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import airbnb from "../assets/images/projects/airbnb/airbnb.webp";
-import iPhone15 from "../assets/images/projects/apple/iPhone15.png";
+import iPhone15 from "../assets/images/projects/apple/iPhone15.webp";
 import iPhone16 from "../assets/images/projects/apple/iPhone16.webp";
-import hirvo from "../assets/images/projects/hirvo/hirvo.png";
+import hirvo from "../assets/images/projects/hirvo/hirvo.webp";
 import paintVideoOne from "../assets/videos/paint1.mp4";
 import paintVideoTwo from "../assets/videos/paint2.mp4";
 import paintVideoThree from "../assets/videos/paint3.mp4";
@@ -12,6 +13,24 @@ import pandaVideo from "../assets/videos/panda_pick_place.mp4";
 import armVideo from "../assets/videos/arm_test.mp4";
 import dualPandaVideo from "../assets/videos/dual_panda_diffusion.mp4";
 import strawberryCart from "../assets/images/projects/strawberry/cart.jpg";
+import paintVideoOnePoster from "../assets/videos/posters/paint1.webp";
+import paintVideoTwoPoster from "../assets/videos/posters/paint2.webp";
+import paintVideoThreePoster from "../assets/videos/posters/paint3.webp";
+import ballandbeamVideoPoster from "../assets/videos/posters/balance_beam.webp";
+import ece687VideoPoster from "../assets/videos/posters/ece_687_video_1.5x.webp";
+import pathtraversalvideoPoster from "../assets/videos/posters/path-traversal-turtlebot.webp";
+import pandaVideoPoster from "../assets/videos/posters/panda_pick_place.webp";
+import armVideoPoster from "../assets/videos/posters/arm_test.webp";
+import dualPandaVideoPoster from "../assets/videos/posters/dual_panda_diffusion.webp";
+import nflPlayCaller from "../assets/images/projects/ml/nfl_play_caller.webp";
+import kittiYolo from "../assets/images/projects/ml/kitti_yolo.webp";
+import kittiFasterRcnn from "../assets/images/projects/ml/kitti_faster_rcnn.webp";
+import pedestrianMasks from "../assets/images/projects/ml/pedestrian_masks.webp";
+import petSegmentation from "../assets/images/projects/ml/pet_segmentation.webp";
+import petBreeds from "../assets/images/projects/ml/pet_breeds.webp";
+import gtsrbSigns from "../assets/images/projects/ml/gtsrb_signs.webp";
+import cifar10 from "../assets/images/projects/ml/cifar10_classifier.webp";
+import statsbombLogo from "../assets/images/projects/ml/statsbomb-logo.png";
 
 export interface Usage {
   title: string;
@@ -19,10 +38,16 @@ export interface Usage {
   icon: string;
 }
 
-export type ProjectCategory = "Robotics & AI" | "Software";
+export type ProjectCategory = "Robotics" | "Machine Learning" | "Software";
+
+export interface VideoClip {
+  src: string;
+  /** Still frame shown while the clip loads. */
+  poster: string;
+}
 
 export type ProjectMedia =
-  | { type: "video"; sources: string[]; playbackRate?: number }
+  | { type: "video"; clips: VideoClip[]; playbackRate?: number }
   | { type: "image"; src: string };
 
 export interface Metric {
@@ -47,7 +72,33 @@ export interface Project {
   live?: string;
   paper?: string;
   status?: string;
+  /** Data credit shown at the bottom of the modal. Some sources also require their logo. */
+  credit?: { logo?: { src: string; name: string }; text: ReactNode };
+  /** Takes the full row in its section. */
+  wide?: boolean;
 }
+
+/** Link used in data credits. */
+const source = (label: string, href: string) => (
+  <a className="link" href={href} target="_blank" rel="noopener noreferrer">
+    {label}
+  </a>
+);
+
+const kittiCredit = (
+  <>
+    Photos: {source("KITTI", "https://www.cvlibs.net/datasets/kitti/")}, Geiger, Lenz, and Urtasun, CVPR 2012 (
+    {source("CC BY-NC-SA 3.0", "https://creativecommons.org/licenses/by-nc-sa/3.0/")}), with the model's predictions drawn
+    on top. The image above is shared under the same license.
+  </>
+);
+const petCredit = (
+  <>
+    Photos: {source("Oxford-IIIT Pet", "https://www.robots.ox.ac.uk/~vgg/data/pets/")}, Parkhi, Vedaldi, Zisserman, and
+    Jawahar, CVPR 2012 ({source("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/")}), cropped and with the
+    model's predictions added. The image above is shared under the same license.
+  </>
+);
 
 export interface MinorProject {
   title: string;
@@ -59,6 +110,7 @@ export interface MinorProject {
 export const projects: Project[] = [
   {
     slug: "dual-panda-diffusion",
+    wide: true,
     title: "Diffusion-Based Arm Selection for Dual Panda Arms",
     summary:
       "A guided diffusion policy decides which of two robot arms should take each pick-and-place task, 2.4× faster than MoveIt.",
@@ -70,7 +122,7 @@ export const projects: Project[] = [
       tasks with two Franka Emika Panda arms in Gazebo, guided diffusion decides in 0.16 s versus 0.38 s for MoveIt with
       cheaper motions, guidance raises success from 86.6% to 93.8%, and the hybrid reaches 96.2%, statistically on par
       with MoveIt's 97.8%. ECE 780 Robot Learning project, University of Waterloo.`,
-    category: "Robotics & AI",
+    category: "Robotics",
     usage: [
       {
         title: "Diffusion Policy / PyTorch",
@@ -96,7 +148,7 @@ export const projects: Project[] = [
       { value: "96.2%", label: "success with MoveIt fallback" },
       { value: "600", label: "unseen test tasks" },
     ],
-    media: { type: "video", sources: [dualPandaVideo] },
+    media: { type: "video", clips: [{ src: dualPandaVideo, poster: dualPandaVideoPoster }] },
     paper: "/dual_panda_diffusion_report.pdf",
   },
   {
@@ -108,7 +160,7 @@ export const projects: Project[] = [
       control, and custom inverse kinematics. Next up: mounting it on a
       mecanum-wheeled base for mobile manipulation, then exploring learning-based control, with reinforcement learning,
       imitation learning, and VLA models all on the table.`,
-    category: "Robotics & AI",
+    category: "Robotics",
     usage: [
       { title: "ROS 2", description: "Middleware connecting kinematics, motor control, and sensor nodes.", icon: "ros" },
       {
@@ -124,7 +176,7 @@ export const projects: Project[] = [
       { title: "Python", description: "Inverse kinematics, control logic, and learning algorithms.", icon: "python" },
     ],
     metrics: [{ value: "6", label: "degrees of freedom, built from scratch" }],
-    media: { type: "video", sources: [armVideo] },
+    media: { type: "video", clips: [{ src: armVideo, poster: armVideoPoster }] },
     status: "In progress",
   },
   {
@@ -136,7 +188,7 @@ export const projects: Project[] = [
       orientations, while a joint-space PD controller drives the manipulator toward each target. The system executes a
       complete sequence: approach, grasp, lift, transport, placement, gripper actuation, and retreat. Custom grasp poses
       account for object geometry, reachability, and collision constraints.`,
-    category: "Robotics & AI",
+    category: "Robotics",
     usage: [
       {
         title: "ROS 2",
@@ -160,11 +212,12 @@ export const projects: Project[] = [
       { value: "<1 cm", label: "placement error", sample: true },
       { value: "7", label: "joints controlled" },
     ],
-    media: { type: "video", sources: [pandaVideo], playbackRate: 4 },
+    media: { type: "video", clips: [{ src: pandaVideo, poster: pandaVideoPoster }], playbackRate: 4 },
     github: "https://github.com/syedwajihrizvi/6_dof",
   },
   {
     slug: "strawberry-runner-detection",
+    wide: true,
     title: "Strawberry Runner Detection for a Robotic Cutter",
     summary:
       "Field-collected farm images and 12 benchmarked neural networks to spot strawberry runners, the first step toward a robot that cuts them.",
@@ -176,7 +229,7 @@ export const projects: Project[] = [
       in two controlled experiments: data augmentation raised detection for every model, and adding runner-free training
       images cut false alarms by 57% without hurting detection. The recommended model, YOLO26s, found 84.1% of runners,
       flagged only 1.0% of empty frames, and runs at 29 ms per frame. ME 744 project, University of Waterloo.`,
-    category: "Robotics & AI",
+    category: "Robotics",
     usage: [
       {
         title: "RealSense D405 / ROS 2",
@@ -213,7 +266,7 @@ export const projects: Project[] = [
       generated from the Gazebo world and obstacles are inflated based on the robot's physical dimensions. A* finds the
       shortest collision-free path to a selected goal, and AMCL, EKF sensor fusion, TF transforms, and a custom
       path-following controller localize the robot and drive it along the path.`,
-    category: "Robotics & AI",
+    category: "Robotics",
     usage: [
       {
         title: "ROS 2",
@@ -235,7 +288,7 @@ export const projects: Project[] = [
       { value: "100%", label: "goals reached in the maze", sample: true },
       { value: "<0.1 m", label: "final position error", sample: true },
     ],
-    media: { type: "video", sources: [pathtraversalvideo], playbackRate: 2 },
+    media: { type: "video", clips: [{ src: pathtraversalvideo, poster: pathtraversalvideoPoster }], playbackRate: 2 },
     github: "https://github.com/syedwajihrizvi/astar",
   },
   {
@@ -245,7 +298,7 @@ export const projects: Project[] = [
     description: `An omnidirectional, mecanum-wheeled autonomous robot that can navigate any given path in an enclosed room,
       built as my 4th-year capstone project. The robot takes in a DXF file (coordinates exported from AutoCAD), plans the
       most efficient way to visit them, and uses its onboard LiDAR-based localization to follow the path through the room.`,
-    category: "Robotics & AI",
+    category: "Robotics",
     usage: [
       { title: "Python", description: "Programmed the Raspberry Pi in Python.", icon: "python" },
       { title: "Linux", description: "Ran and managed the robot's software on Raspberry Pi OS.", icon: "linux" },
@@ -255,7 +308,7 @@ export const projects: Project[] = [
       { value: "±5 cm", label: "path-tracking error", sample: true },
       { value: "360°", label: "LiDAR localization" },
     ],
-    media: { type: "video", sources: [paintVideoOne, paintVideoThree, paintVideoTwo] },
+    media: { type: "video", clips: [{ src: paintVideoOne, poster: paintVideoOnePoster }, { src: paintVideoThree, poster: paintVideoThreePoster }, { src: paintVideoTwo, poster: paintVideoTwoPoster }] },
   },
   {
     slug: "hockey-robot",
@@ -267,7 +320,7 @@ export const projects: Project[] = [
       a Control Lyapunov Function for convergence and a Control Barrier Function to keep a 0.5 m safety radius from other
       robots. Over 20 randomized simulation runs every pass was received and 75% of shots scored; on hardware, unmodeled
       stick and puck friction dropped scoring to 10%, which pointed to closed-loop striking as the next step.`,
-    category: "Robotics & AI",
+    category: "Robotics",
     usage: [
       { title: "ROS 2", description: "Project nodes and communication with other robots.", icon: "ros" },
       { title: "Python", description: "Node logic and the control algorithms.", icon: "python" },
@@ -278,7 +331,7 @@ export const projects: Project[] = [
       { value: "100%", label: "passes received" },
       { value: "≤0.10 m", label: "arrival error over 40 trials" },
     ],
-    media: { type: "video", sources: [ece687Video] },
+    media: { type: "video", clips: [{ src: ece687Video, poster: ece687VideoPoster }] },
     paper: "/hockey_robot_report.pdf",
   },
   {
@@ -289,7 +342,7 @@ export const projects: Project[] = [
       servo through an inclined lever. An inner-loop discrete controller tracks motor gear position and an outer loop
       controls ball position in real time. Using continuous-to-discrete emulation and anti-stiction compensation, the
       system processes feedback from a resistive beam sensor and gear angle sensor on an Arduino.`,
-    category: "Robotics & AI",
+    category: "Robotics",
     usage: [
       {
         title: "MATLAB",
@@ -311,7 +364,292 @@ export const projects: Project[] = [
       { value: "<5 s", label: "settling time", sample: true },
       { value: "0", label: "steady-state error", sample: true },
     ],
-    media: { type: "video", sources: [ballandbeamVideo], playbackRate: 2 },
+    media: { type: "video", clips: [{ src: ballandbeamVideo, poster: ballandbeamVideoPoster }], playbackRate: 2 },
+  },
+  {
+    slug: "nfl-play-caller",
+    title: "NFL Play Caller",
+    summary:
+      "A generative model that invents run and pass plays for any game situation, trained on real NFL player tracking.",
+    description: `Give it the down, distance, field position, score, and time left, and it draws four plays. A small classifier
+      picks run or pass, then a conditional variational autoencoder with a learned prior generates the first three seconds
+      of movement for all 11 offensive players. The dataset combines StatsBomb player tracking with nflverse play-by-play:
+      14,228 plays from 124 games, split by game so that no game appears in both training and testing. On 12 games held
+      back for one final test, it reconstructs real routes to within 1.18 yards RMSE, against 3.50 yards for always using
+      the average run or pass play. It learned sensible habits from the data: teams that are behind or short on time pass
+      more, and teams that are ahead run more. It suggests typical plays, not the best ones, and it does not know about
+      the defense.`,
+    category: "Machine Learning",
+    usage: [
+      {
+        title: "PyTorch",
+        description: "Built up from an autoencoder to a VAE to a conditional VAE, plus the run/pass classifier.",
+        icon: "pytorch",
+      },
+      {
+        title: "Conditional VAE",
+        description: "A learned prior ties each sampled play to the game situation, so 3rd & 8 looks different from 3rd & 1.",
+        icon: "network",
+      },
+      {
+        title: "Gradio / Hugging Face",
+        description: "Interactive demo where you set the situation and the model draws the plays.",
+        icon: "huggingface",
+      },
+    ],
+    metrics: [
+      { value: "14,228", label: "real plays in the dataset" },
+      { value: "1.18 yd", label: "route reconstruction error on unseen games" },
+      { value: "11", label: "players drawn per play" },
+    ],
+    media: { type: "image", src: nflPlayCaller },
+    live: "https://huggingface.co/spaces/syedrizvi786/nfl_play_caller",
+    credit: {
+      logo: { src: statsbombLogo, name: "StatsBomb" },
+      text: (
+        <>
+          Data: {source("StatsBomb", "https://github.com/statsbomb/amf-open-data")} and{" "}
+          {source("nflverse", "https://github.com/nflverse/nflverse-data")} (
+          {source("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")}). A non-commercial learning project, not made
+          or endorsed by StatsBomb, nflverse, or the NFL.
+        </>
+      ),
+    },
+    wide: true,
+  },
+  {
+    slug: "road-detection-yolo",
+    title: "Road Object Detection with YOLO",
+    summary: "A fine-tuned YOLO26 that finds cars, people, and cyclists in street photos, about 7.5× faster than my Faster R-CNN.",
+    description: "I fine-tuned a small YOLO26 model on KITTI street photos to find cars, vans, trucks, trams, pedestrians, and cyclists. I trained it on the same photos as my Faster R-CNN to compare them fairly. On 1,496 held-out photos it scores 0.57 mAP against 0.60, but takes 5 ms per photo instead of 38 ms and is about 16 times smaller. The trade-off shows on small, distant objects, where Faster R-CNN is clearly better. It was trained on daytime photos from one German city, so night and bad weather would be harder.",
+    category: "Machine Learning",
+    usage: [
+      {
+        title: "YOLO26 / Ultralytics",
+        description: "Fine-tuned from COCO weights for 30 epochs on 5,985 photos.",
+        icon: "pytorch",
+      },
+      {
+        title: "Object Detection",
+        description: "Converted KITTI's labels and compared both detectors on speed, size, and accuracy.",
+        icon: "labels",
+      },
+      {
+        title: "Gradio / Hugging Face",
+        description: "Public demo that runs the model on your own photo.",
+        icon: "huggingface",
+      },
+    ],
+    metrics: [
+      { value: "5 ms", label: "per photo on an RTX 4060" },
+      { value: "0.57", label: "mAP on held-out photos" },
+      { value: "2.5M", label: "parameters" },
+    ],
+    media: { type: "image", src: kittiYolo },
+    live: "https://huggingface.co/spaces/syedrizvi786/kitti_yolo",
+    credit: { text: kittiCredit },
+    wide: true,
+  },
+  {
+    slug: "road-detection-faster-rcnn",
+    title: "Road Object Detection with Faster R-CNN",
+    summary: "The slower, more accurate road detector, and the better one at spotting small, distant objects.",
+    description: "A Faster R-CNN with a ResNet50 backbone, fine-tuned on KITTI street photos to find seven kinds of road users. On 1,496 held-out photos it reaches 0.60 mAP and 0.87 mAP50. It is slower and much larger than my YOLO model, but better at small, distant objects (0.53 against 0.41 mAP), which is where detecting early matters most on a road.",
+    category: "Machine Learning",
+    usage: [
+      {
+        title: "PyTorch / Torchvision",
+        description: "Fine-tuned from COCO weights with my own training and evaluation loops.",
+        icon: "pytorch",
+      },
+      {
+        title: "Faster R-CNN",
+        description: "Two-stage detector: propose regions first, then classify and refine each box.",
+        icon: "labels",
+      },
+      {
+        title: "Gradio / Hugging Face",
+        description: "Public demo that runs the model on your own photo.",
+        icon: "huggingface",
+      },
+    ],
+    metrics: [
+      { value: "0.60", label: "mAP on held-out photos" },
+      { value: "0.87", label: "mAP50" },
+      { value: "1,496", label: "held-out photos" },
+    ],
+    media: { type: "image", src: kittiFasterRcnn },
+    live: "https://huggingface.co/spaces/syedrizvi786/kitti_faster_rcnn",
+    credit: { text: kittiCredit },
+  },
+  {
+    slug: "pedestrian-segmentation",
+    title: "Pedestrian Segmentation",
+    summary: "Finds every person in a street photo and gives each one their own box and mask.",
+    description: "A Mask R-CNN fine-tuned on the Penn-Fudan pedestrian dataset, so people who stand close together still get separate masks. It was trained on only 120 photos, which works because it starts from COCO weights. It scores 0.83 box mAP and 0.76 mask mAP on 50 held-out photos. That is a small test set, so the scores are approximate, and crowds and distant people are still difficult.",
+    category: "Machine Learning",
+    usage: [
+      {
+        title: "PyTorch / Torchvision",
+        description: "Fine-tuned from COCO weights for 5 epochs.",
+        icon: "pytorch",
+      },
+      {
+        title: "Mask R-CNN",
+        description: "Adds a mask for each detected person on top of box detection.",
+        icon: "labels",
+      },
+      {
+        title: "Gradio / Hugging Face",
+        description: "Public demo that runs the model on your own photo.",
+        icon: "huggingface",
+      },
+    ],
+    metrics: [
+      { value: "0.83", label: "box mAP" },
+      { value: "0.76", label: "mask mAP" },
+      { value: "120", label: "training photos" },
+    ],
+    media: { type: "image", src: pedestrianMasks },
+    live: "https://huggingface.co/spaces/syedrizvi786/pedestrian_masks",
+    credit: { text: kittiCredit },
+  },
+  {
+    slug: "traffic-sign-classifier",
+    title: "Traffic Sign Classifier",
+    summary: "A small CNN trained from scratch that recognizes 43 German traffic signs.",
+    description: "A small convolutional network, trained from scratch with no pretrained weights, that recognizes 43 kinds of German traffic signs. With only 440 thousand parameters it reaches 99.0% accuracy on the 12,630 official test images. It classifies one cropped sign at a time and does not search for signs in a full street photo.",
+    category: "Machine Learning",
+    usage: [
+      {
+        title: "PyTorch",
+        description: "Designed and trained the network from scratch for 20 epochs, with augmentation.",
+        icon: "pytorch",
+      },
+      {
+        title: "CNN",
+        description: "TinyVGG-style layers on 64×64 images.",
+        icon: "network",
+      },
+      {
+        title: "Gradio / Hugging Face",
+        description: "Public demo that runs the model on your own photo.",
+        icon: "huggingface",
+      },
+    ],
+    metrics: [
+      { value: "99.0%", label: "test accuracy" },
+      { value: "43", label: "sign types" },
+      { value: "440K", label: "parameters" },
+    ],
+    media: { type: "image", src: gtsrbSigns },
+    live: "https://huggingface.co/spaces/syedrizvi786/gtsrb_signs",
+    credit: { text: (
+        <>
+          Photos: {source("GTSRB", "https://benchmark.ini.rub.de/gtsrb_dataset.html")}, Stallkamp, Schlipsing, Salmen, and Igel,
+          Neural Networks, 2012.
+        </>
+      ) },
+  },
+  {
+    slug: "pet-segmentation",
+    title: "Pet Segmentation",
+    summary: "A U-Net trained from scratch that outlines cats and dogs pixel by pixel.",
+    description: "A U-Net trained from scratch on the Oxford-IIIT Pet dataset. It labels every pixel as pet, outline, or background, and reaches 88.5% pixel accuracy and 0.70 mean IoU on 3,669 test images. It works at 128×128, so fine details such as whiskers are lost.",
+    category: "Machine Learning",
+    usage: [
+      {
+        title: "PyTorch",
+        description: "Built the network and trained it for 40 epochs with flips, rotation, scaling, and color changes.",
+        icon: "pytorch",
+      },
+      {
+        title: "U-Net",
+        description: "Encoder and decoder with skip connections that carry fine detail across.",
+        icon: "network",
+      },
+      {
+        title: "Gradio / Hugging Face",
+        description: "Public demo that runs the model on your own photo.",
+        icon: "huggingface",
+      },
+    ],
+    metrics: [
+      { value: "88.5%", label: "pixel accuracy" },
+      { value: "0.70", label: "mean IoU" },
+      { value: "3,669", label: "test images" },
+    ],
+    media: { type: "image", src: petSegmentation },
+    live: "https://huggingface.co/spaces/syedrizvi786/pet_segmentation",
+    credit: { text: petCredit },
+  },
+  {
+    slug: "pet-breed-classifier",
+    title: "Pet Breed Classifier",
+    summary: "Recognizes 37 cat and dog breeds with a fine-tuned EfficientNet-B4.",
+    description: "An EfficientNet-B4 fine-tuned to tell 37 cat and dog breeds apart, many of which look very similar. It reaches 94.6% accuracy on 3,669 test images after training on about 100 photos per breed. It always picks one of its 37 breeds, so mixed breeds and other animals get a wrong answer.",
+    category: "Machine Learning",
+    usage: [
+      {
+        title: "PyTorch",
+        description: "Transfer learning from ImageNet weights with label smoothing and augmentation.",
+        icon: "pytorch",
+      },
+      {
+        title: "EfficientNet-B4",
+        description: "Retrained the last blocks and a new classifier.",
+        icon: "network",
+      },
+      {
+        title: "Gradio / Hugging Face",
+        description: "Public demo that runs the model on your own photo.",
+        icon: "huggingface",
+      },
+    ],
+    metrics: [
+      { value: "94.6%", label: "test accuracy" },
+      { value: "37", label: "breeds" },
+      { value: "3,669", label: "test images" },
+    ],
+    media: { type: "image", src: petBreeds },
+    live: "https://huggingface.co/spaces/syedrizvi786/pet_breeds",
+    credit: { text: petCredit },
+  },
+  {
+    slug: "cifar10-classifier",
+    title: "CIFAR-10 Classifier",
+    summary: "Sorts tiny photos into 10 everyday classes with a fine-tuned EfficientNet-B2.",
+    description: "An EfficientNet-B2 fine-tuned on CIFAR-10, a classic benchmark of 32×32 photos: airplanes, cars, birds, cats, deer, dogs, frogs, horses, ships, and trucks. It reaches 97.4% accuracy on the 10,000 test images.",
+    category: "Machine Learning",
+    usage: [
+      {
+        title: "PyTorch",
+        description: "Transfer learning from ImageNet weights on all 50,000 training images.",
+        icon: "pytorch",
+      },
+      {
+        title: "EfficientNet-B2",
+        description: "Retrained the last four blocks and a new classifier.",
+        icon: "network",
+      },
+      {
+        title: "Gradio / Hugging Face",
+        description: "Public demo that runs the model on your own photo.",
+        icon: "huggingface",
+      },
+    ],
+    metrics: [
+      { value: "97.4%", label: "test accuracy" },
+      { value: "10", label: "classes" },
+      { value: "10,000", label: "test images" },
+    ],
+    media: { type: "image", src: cifar10 },
+    live: "https://huggingface.co/spaces/syedrizvi786/cifar10_classifier",
+    credit: { text: (
+        <>
+          Photos: {source("CIFAR-10", "https://www.cs.toronto.edu/~kriz/cifar.html")}, Alex Krizhevsky, 2009.
+        </>
+      ) },
   },
   {
     slug: "hirvo",
@@ -441,3 +779,21 @@ export const minorProjects: MinorProject[] = [
     tools: ["arduino", "autocad"],
   },
 ];
+
+export type ProjectFilter = "All" | ProjectCategory;
+export const projectFilters: ProjectFilter[] = ["All", "Robotics", "Machine Learning", "Software"];
+
+/** Each filter has its own link, e.g. /projects/machine-learning. */
+export const filterPath = (f: ProjectFilter) =>
+  f === "All" ? "/projects" : `/projects/${f.toLowerCase().replace(/ /g, "-")}`;
+export const filterFromPath = (pathname: string) => projectFilters.find((f) => filterPath(f) === pathname.replace(/\/$/, ""));
+
+/**
+ * Order for the "All" view: takes turns between categories so every type shows up early.
+ * Full-width cards come first, which keeps the two-column rows even.
+ */
+export const mixedProjects: Project[] = [true, false].flatMap((wide) => {
+  const groups = projectFilters.slice(1).map((c) => projects.filter((p) => p.category === c && !!p.wide === wide));
+  const longest = Math.max(...groups.map((g) => g.length));
+  return Array.from({ length: longest }, (_, i) => groups.flatMap((g) => g[i] ?? [])).flat();
+});

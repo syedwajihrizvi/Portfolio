@@ -16,22 +16,24 @@ import {
   minorProjects,
   projectFromPath,
   projectPath,
+  filterFromPath,
+  filterPath,
+  mixedProjects,
+  projectFilters,
   projects,
   type Project,
-  type ProjectCategory,
+  type ProjectFilter,
 } from "../../data/projects";
 import { renderIcon } from "../../utils/icons";
 import SectionHeading from "../ui/SectionHeading";
 import Reveal from "../ui/Reveal";
 import LazyVideo from "../ui/LazyVideo";
 import { trackPointer } from "./Skills";
-
-type Filter = "All" | ProjectCategory;
-const filters: Filter[] = ["All", "Robotics & AI", "Software"];
+import { onShowProjects } from "../../utils/scroll";
 
 function ProjectMedia({ project }: { project: Project }) {
   if (project.media.type === "video") {
-    return <LazyVideo sources={project.media.sources} playbackRate={project.media.playbackRate} />;
+    return <LazyVideo clips={project.media.clips} playbackRate={project.media.playbackRate} />;
   }
   return <img src={project.media.src} alt={project.title} loading="lazy" />;
 }
@@ -46,7 +48,7 @@ function ProjectLinks({ project }: { project: Project }) {
       )}
       {project.live && (
         <a className="btn btn--primary btn--sm" href={project.live} target="_blank" rel="noopener noreferrer">
-          <FiExternalLink /> Live
+          <FiExternalLink /> {project.category === "Machine Learning" ? "Try the demo" : "Live"}
         </a>
       )}
       {project.github && (
@@ -78,20 +80,21 @@ function ProjectMetrics({ project }: { project: Project }) {
 
 interface CardProps {
   project: Project;
-  featured: boolean;
+  latest: boolean;
   onOpen: () => void;
 }
 
-const ProjectCard = forwardRef<HTMLElement, CardProps>(function ProjectCard({ project, featured, onOpen }, ref) {
+const ProjectCard = forwardRef<HTMLElement, CardProps>(function ProjectCard({ project, latest, onOpen }, ref) {
   return (
     <motion.article
       ref={ref}
       layout
       initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className={`project-card card glow ${featured ? "project-card--featured" : ""}`}
+      className={`project-card card glow ${project.wide ? "project-card--featured" : ""}`}
       onMouseMove={trackPointer}
     >
       <div className="project-card__media" onClick={onOpen}>
@@ -112,7 +115,7 @@ const ProjectCard = forwardRef<HTMLElement, CardProps>(function ProjectCard({ pr
         <div className="project-card__tags">
           <span className="tag">{project.category}</span>
           {project.status && <span className="tag tag--warm">{project.status}</span>}
-          {featured && <span className="tag tag--accent">Latest</span>}
+          {latest && <span className="tag tag--accent">Latest</span>}
         </div>
         <h3 className="project-card__title">
           <button onClick={onOpen}>{project.title}</button>
@@ -217,29 +220,75 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             <ProjectLinks project={project} />
             <CopyLinkButton project={project} />
           </div>
+          {project.credit && (
+            <div className="modal__credit">
+              {project.credit.logo && <img src={project.credit.logo.src} alt={project.credit.logo.name} />}
+              <p>{project.credit.text}</p>
+            </div>
+          )}
         </div>
       </motion.div>
     </motion.div>
   );
 }
 
+function MinorProjects() {
+  return (
+    <>
+      <Reveal className="more-projects">
+        <h3 className="subheading">More projects over the years</h3>
+      </Reveal>
+      <div className="mini-grid">
+        {minorProjects.map((p, i) => (
+          <Reveal key={p.title} delay={0.04 * i} className="mini-card card glow" onMouseMove={trackPointer}>
+            <div className="mini-card__top">
+              <FiFolder className="mini-card__folder" />
+              {p.github && (
+                <a href={p.github} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} on GitHub`}>
+                  <FiGithub />
+                </a>
+              )}
+            </div>
+            <h4 className="mini-card__title">{p.title}</h4>
+            <p className="mini-card__desc">{p.description}</p>
+            <div className="mini-card__tools">
+              {p.tools.map((t) => (
+                <span key={t} title={t}>
+                  {renderIcon(t, "1rem")}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </>
+  );
+}
+
 function Projects() {
-  const [filter, setFilter] = useState<Filter>("All");
+  const [filter, setFilter] = useState<ProjectFilter>(() => filterFromPath(window.location.pathname) ?? "All");
   // A deep link like /projects/hockey-robot opens that project's popup on load.
   const [selected, setSelected] = useState<Project | null>(() => projectFromPath(window.location.pathname) ?? null);
 
-  // Mirror the open project in the URL so it can be copied and shared.
-  const open = useCallback((p: Project) => {
+  // Mirror the filter and the open project in the URL so both can be copied and shared.
+  const choose = useCallback((f: ProjectFilter) => {
+    setFilter(f);
+    window.history.replaceState(null, "", filterPath(f));
+  }, []);
+  const open = (p: Project) => {
     setSelected(p);
     window.history.replaceState(null, "", projectPath(p));
-  }, []);
+  };
   const close = useCallback(() => {
     setSelected(null);
-    window.history.replaceState(null, "", "/projects");
-  }, []);
+    window.history.replaceState(null, "", filterPath(filter));
+  }, [filter]);
+
+  // Lets other sections link to one type of project.
+  useEffect(() => onShowProjects((f) => choose(f as ProjectFilter)), [choose]);
 
   const visible = useMemo(
-    () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
+    () => (filter === "All" ? mixedProjects : projects.filter((p) => p.category === filter)),
     [filter],
   );
 
@@ -250,18 +299,18 @@ function Projects() {
           index="04"
           label="projects"
           title="Things I've built"
-          subtitle="Robot arms that learn, mobile robots that navigate, and products people use. Click any project for the full story."
+          subtitle="Robots that learn and navigate, deep learning models you can try, and products people use. Click any project for the full story."
         />
 
         <Reveal className="filters" role="tablist" aria-label="Filter projects">
           <LayoutGroup id="project-filters">
-            {filters.map((f) => (
+            {projectFilters.map((f) => (
               <button
                 key={f}
                 role="tab"
                 aria-selected={filter === f}
                 className={`filters__btn ${filter === f ? "is-active" : ""}`}
-                onClick={() => setFilter(f)}
+                onClick={() => choose(f)}
               >
                 {filter === f && <motion.span layoutId="filter-pill" className="filters__pill" />}
                 <span className="filters__label">
@@ -276,44 +325,19 @@ function Projects() {
         </Reveal>
 
         <motion.div layout className="projects-grid">
-          <AnimatePresence mode="popLayout">
-            {visible.map((p, i) => (
+          <AnimatePresence mode="popLayout" initial={false}>
+            {visible.map((p) => (
               <ProjectCard
-                key={p.title}
+                key={p.slug}
                 project={p}
-                featured={i === 0 && p === projects[0]}
+                latest={!!p.wide && p === projects.find((q) => q.category === p.category)}
                 onOpen={() => open(p)}
               />
             ))}
           </AnimatePresence>
         </motion.div>
 
-        <Reveal className="more-projects">
-          <h3 className="subheading">More projects over the years</h3>
-        </Reveal>
-        <div className="mini-grid">
-          {minorProjects.map((p, i) => (
-            <Reveal key={p.title} delay={0.04 * i} className="mini-card card glow" onMouseMove={trackPointer}>
-              <div className="mini-card__top">
-                <FiFolder className="mini-card__folder" />
-                {p.github && (
-                  <a href={p.github} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} on GitHub`}>
-                    <FiGithub />
-                  </a>
-                )}
-              </div>
-              <h4 className="mini-card__title">{p.title}</h4>
-              <p className="mini-card__desc">{p.description}</p>
-              <div className="mini-card__tools">
-                {p.tools.map((t) => (
-                  <span key={t} title={t}>
-                    {renderIcon(t, "1rem")}
-                  </span>
-                ))}
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        {(filter === "All" || filter === "Software") && <MinorProjects />}
       </div>
 
       {createPortal(

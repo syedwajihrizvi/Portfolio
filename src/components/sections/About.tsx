@@ -1,6 +1,10 @@
-import waterlooLogo from "../../assets/images/about/uni.png";
+import { FiArrowRight, FiCheckCircle, FiFileText } from "react-icons/fi";
+import pytorchCertificate from "../../assets/images/certificates/pytorch-bootcamp.webp";
+import waterlooLogo from "../../assets/images/about/uni.webp";
+import { renderIcon } from "../../utils/icons";
 import SectionHeading from "../ui/SectionHeading";
 import Reveal from "../ui/Reveal";
+import { showProjects } from "../../utils/scroll";
 
 const education = [
   {
@@ -26,10 +30,28 @@ const courses = [
   { code: "ECE 659", name: "Intelligent Sensors and Wireless Networks" },
 ];
 
-const focusAreas = [
+const focusAreas: { title: string; text: string; link?: { label: string; filter: string } }[] = [
   { title: "Robot learning", text: "Diffusion policies and imitation learning for manipulation." },
+  {
+    title: "Applied deep learning",
+    text: "Eight PyTorch models live on Hugging Face: detection, segmentation, classification, and generative play design.",
+    link: { label: "See the models", filter: "Machine Learning" },
+  },
   { title: "Planning & control", text: "IK, motion planning, PD / CLF / CBF controllers, localization." },
   { title: "Production software", text: "Test automation, CI pipelines, and full-stack products." },
+];
+
+const certifications = [
+  {
+    name: "PyTorch for Deep Learning Bootcamp",
+    detail: "52 hours, taught by Daniel Bourke and Andrei Neagoie",
+    issuer: "Udemy",
+    date: "December 2026",
+    icon: "pytorch",
+    image: pytorchCertificate,
+    pdf: "/pytorch_certificate.pdf",
+    verify: "https://ude.my/UC-183aa883-2a1d-46a8-a20c-272ef66fe88c",
+  },
 ];
 
 function About() {
@@ -81,6 +103,11 @@ function About() {
                   <span className="focus-card__index mono">0{i + 1}</span>
                   <h3>{f.title}</h3>
                   <p>{f.text}</p>
+                  {f.link && (
+                    <button className="text-btn" onClick={() => showProjects(f.link!.filter)}>
+                      {f.link.label} <FiArrowRight />
+                    </button>
+                  )}
                 </Reveal>
               ))}
             </div>
@@ -92,12 +119,38 @@ function About() {
             </Reveal>
             {education.map((e, i) => (
               <Reveal key={e.degree} delay={0.1 * i} className="edu-card card">
-                <img src={waterlooLogo} alt="" className="edu-card__logo" />
+                <img src={waterlooLogo} alt="" loading="lazy" className="edu-card__logo" />
                 <div>
                   <span className="edu-card__period mono">{e.period}</span>
                   <h4 className="edu-card__degree">{e.degree}</h4>
                   <p className="edu-card__detail">{e.detail}</p>
                   <p className="edu-card__school">{e.school}</p>
+                </div>
+              </Reveal>
+            ))}
+
+            <Reveal>
+              <h3 className="subheading about__cert-heading">Certification</h3>
+            </Reveal>
+            {certifications.map((c) => (
+              <Reveal key={c.name} className="edu-card edu-card--cert card">
+                <a href={c.pdf} target="_blank" rel="noopener noreferrer" className="edu-card__cert">
+                  <img src={c.image} alt={`${c.issuer} certificate of completion: ${c.name}`} loading="lazy" />
+                </a>
+                <span className="edu-card__logo edu-card__logo--icon">{renderIcon(c.icon, "1.6rem")}</span>
+                <div>
+                  <span className="edu-card__period mono">{c.date}</span>
+                  <h4 className="edu-card__degree">{c.name}</h4>
+                  <p className="edu-card__detail">{c.detail}</p>
+                  <p className="edu-card__school">{c.issuer}</p>
+                  <div className="edu-card__links">
+                    <a className="btn btn--ghost btn--sm" href={c.pdf} target="_blank" rel="noopener noreferrer">
+                      <FiFileText /> View
+                    </a>
+                    <a className="btn btn--ghost btn--sm" href={c.verify} target="_blank" rel="noopener noreferrer">
+                      <FiCheckCircle /> Verify
+                    </a>
+                  </div>
                 </div>
               </Reveal>
             ))}
