@@ -12,6 +12,7 @@ import {
   FiMaximize2,
   FiX,
 } from "react-icons/fi";
+import { SiHuggingface } from "react-icons/si";
 import {
   minorProjects,
   projectFromPath,
@@ -38,6 +39,23 @@ function ProjectMedia({ project }: { project: Project }) {
   return <img src={project.media.src} alt={project.title} loading="lazy" />;
 }
 
+// Machine learning projects link to a live Hugging Face demo, shown near the top instead of with the other links.
+const hasDemo = (project: Project) => project.category === "Machine Learning" && Boolean(project.live);
+
+function DemoButton({ project, className }: { project: Project; className: string }) {
+  if (!hasDemo(project)) return null;
+  return (
+    <a
+      className={`btn btn--primary ${className}`}
+      href={project.live}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <SiHuggingface /> Try the demo <FiArrowUpRight />
+    </a>
+  );
+}
+
 function ProjectLinks({ project }: { project: Project }) {
   return (
     <div className="project-links">
@@ -46,9 +64,9 @@ function ProjectLinks({ project }: { project: Project }) {
           <FiFileText /> Paper
         </a>
       )}
-      {project.live && (
+      {project.live && !hasDemo(project) && (
         <a className="btn btn--primary btn--sm" href={project.live} target="_blank" rel="noopener noreferrer">
-          <FiExternalLink /> {project.category === "Machine Learning" ? "Try the demo" : "Live"}
+          <FiExternalLink /> Live
         </a>
       )}
       {project.github && (
@@ -120,6 +138,7 @@ const ProjectCard = forwardRef<HTMLElement, CardProps>(function ProjectCard({ pr
         <h3 className="project-card__title">
           <button onClick={onOpen}>{project.title}</button>
         </h3>
+        <DemoButton project={project} className="btn--sm project-card__demo" />
         <p className="project-card__summary">{project.summary}</p>
         <ProjectMetrics project={project} />
         <ul className="chip-list chip-list--sm">
@@ -192,7 +211,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         <button className="modal__close" onClick={onClose} aria-label="Close">
           <FiX />
         </button>
-        <div className="modal__media">
+        <div className={`modal__media ${hasDemo(project) ? "modal__media--demo" : ""}`}>
           <ProjectMedia project={project} />
         </div>
         <div className="modal__body">
@@ -200,7 +219,10 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             <span className="tag">{project.category}</span>
             {project.status && <span className="tag tag--warm">{project.status}</span>}
           </div>
-          <h3 className="modal__title">{project.title}</h3>
+          <div className="modal__heading">
+            <h3 className="modal__title">{project.title}</h3>
+            <DemoButton project={project} className="modal__demo" />
+          </div>
           <ProjectMetrics project={project} />
           <p className="modal__desc">{project.description.replace(/\s+/g, " ")}</p>
 
